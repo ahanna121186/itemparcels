@@ -45,7 +45,7 @@ devtools::check()       # full inspection; aim for 0 errors, 0 warnings, 0 notes
 3. Run `usethis::use_git()`, then `usethis::use_github()`.
 
 People can then install it with
-`remotes::install_github("YOUR-GITHUB-NAME/itemparcels")`. The file in
+`remotes::install_github("ahanna121186/itemparcels")`. The file in
 `.github/workflows` tests the package on Windows, Mac, and Linux after every change.
 
 ## Put it on CRAN (later, optional)

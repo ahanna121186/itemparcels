@@ -27,11 +27,11 @@ using parcels in management research: An overview and guide for improved
 analysis. \emph{Journal of Management}. \doi{10.1177/01492063251316479}
 }
 \author{
-\strong{Maintainer}: Andrew A. Hanna \email{REPLACE.ME@example.com} (\href{https://orcid.org/0000-0002-5134-7915}{ORCID}) [copyright holder]
+\strong{Maintainer}: Andrew A. Hanna \email{ahanna3@unl.edu} (\href{https://orcid.org/0000-0002-5134-7915}{ORCID}) [copyright holder]
 
 Authors:
 \itemize{
-  \item Andrew A. Hanna \email{REPLACE.ME@example.com} (\href{https://orcid.org/0000-0002-5134-7915}{ORCID}) [copyright holder]
+  \item Andrew A. Hanna \email{ahanna3@unl.edu} (\href{https://orcid.org/0000-0002-5134-7915}{ORCID}) [copyright holder]
 }
 
 }
