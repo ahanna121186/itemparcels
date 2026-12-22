@@ -1,0 +1,164 @@
+---
+title: "Parceling items, step by step"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Parceling items, step by step}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4)
+options(width = 95)
+```
+
+This walkthrough uses `justice`, a simulated survey with 18 justice items in
+three dimensions, plus commitment, helping, and tenure. The steps follow Williams,
+Hanna, and Smith (2025).
+
+```{r}
+library(itemparcels)
+
+dims <- list(
+  procedural    = paste0("pj", 1:6),
+  distributive  = paste0("dj", 1:6),
+  interpersonal = paste0("ij", 1:6)
+)
+```
+
+## Before you start: do you need parcels?
+
+Parcels are a choice to justify, not a default. If each dimension has its own
+theoretical link to your outcome, model the dimensions separately. If your concern
+is sample size, a power analysis for your own model is better evidence than a
+ratio of people to parameters. If your concern is non-normal items, robust or
+categorical estimators may solve it without parcels.
+
+## 1. Screen the items
+
+```{r}
+screen <- parcel_screen(justice, dims)
+screen
+```
+
+Each dimension looks unidimensional, and the three-dimension model fits. One pair
+of items, `pj2` and `pj5`, shares something beyond procedural justice. Putting both
+in the same parcel keeps that shared variance out of the relations among parcels.
+
+## 2. Build the parcels
+
+For a multidimensional construct the package makes you choose a type, because the
+choice defines the construct:
+
+* **Heterogeneous** parcels each contain every dimension. The latent variable is the
+  construct as a whole, including what is specific to each dimension.
+* **Homogeneous** parcels each contain one dimension. The latent variable is only
+  what the dimensions share.
+
+```{r}
+het <- parcel_build(justice, dims, name = "fairness", type = "heterogeneous",
+                    together = list(c("pj2", "pj5")))
+het
+
+hom <- parcel_build(justice, dims, name = "fairness", type = "homogeneous")
+```
+
+For a unidimensional scale, leave `type` out:
+
+```{r}
+parcel_build(justice, paste0("pj", 1:6), name = "procedural")
+```
+
+## 3. Check the parcels
+
+```{r}
+parcel_check(het)
+parcel_check(hom)
+```
+
+Reliability and AVE are higher for the heterogeneous parcels. That is expected:
+the parcels resemble one another because each samples the full domain.
+
+## 4. Compare parcel types in your model
+
+Write the rest of your model in lavaan syntax. Use the name you chose (`fairness`)
+and leave out its measurement line.
+
+```{r}
+model <- "
+  commitment =~ com1 + com2 + com3 + com4
+  helping =~ help1 + help2 + help3
+  commitment ~ fairness + tenure
+  helping ~ commitment + fairness
+"
+
+# 100 bootstrap samples keep this example quick. Use 1,000 or more in a paper.
+comparison <- parcel_compare(Heterogeneous = het, Homogeneous = hom,
+                             model = model, n_boot = 100, seed = 1)
+comparison
+plot(comparison)
+```
+
+Two points help in reading this.
+
+**There is no chi-square difference test between parcel types.** The two models
+analyze different variables, so their fit statistics cannot be subtracted, and
+neither can their AIC or BIC. The bootstrap intervals test what can be tested:
+whether a path or an R-squared differs.
+
+**The larger path is not the better answer.** Both sets of parcels contain the same
+18 items, so they have nearly the same total covariance with commitment.
+Heterogeneous parcels correlate more highly with one another, which raises their
+loadings. A standardized path is, in effect, corrected for unreliability, so the
+homogeneous path, with its lower loadings, is usually corrected upward by more. The
+two paths describe two different constructs. Theory decides which one you meant.
+
+## 5. Is anything lost by combining the dimensions?
+
+```{r}
+parcel_dimensions(het, model)
+```
+
+For commitment, one latent variable explains as much as three. For helping, separate
+dimensions explain slightly more.
+
+## 6. Does the assignment of items matter?
+
+```{r}
+variability <- parcel_variability(het, model, n_alloc = 30, seed = 1)
+variability
+plot(variability)
+```
+
+Here the results barely move, and no conclusion depends on which items went where.
+
+## 7. Write it up
+
+```{r}
+parcel_report(het, screen, comparison, variability)
+```
+
+The bracketed parts are yours to write. In particular, say *why* you parceled and
+*why* you chose your parcel type.
+
+## Using more than one parceled construct
+
+Build them one after another, passing the data along:
+
+```{r, eval = FALSE}
+first  <- parcel_build(mydata, items_a, name = "A")
+second <- parcel_build(first$data, items_b, name = "B")
+
+model <- paste(first$syntax, "Y ~ A + B", sep = "\n")
+parcel_variability(second, model)
+```
+
+## References
+
+Sterba, S. K., & Rights, J. D. (2022). Item parceling in SEM: A researcher
+degree-of-freedom ripe for opportunistic use. In R. H. Hoyle (Ed.), *Handbook of
+structural equation modeling* (pp. 296-315). Guilford Press.
+
+Williams, L. J., Hanna, A. A., & Smith, T. A. (2025). Methods and theory for using
+parcels in management research: An overview and guide for improved analysis.
+*Journal of Management*. <https://doi.org/10.1177/01492063251316479>

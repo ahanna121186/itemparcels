@@ -1,0 +1,34 @@
+Package: itemparcels
+Title: Build, Check, and Compare Item Parcels for Structural Equation Models
+Version: 0.1.0
+Authors@R:
+    person("Andrew A.", "Hanna", email = "ahanna3@unl.edu",
+           role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0002-5134-7915"))
+Description: Tools for combining questionnaire items into parcels for use as
+    indicators of latent variables. Items can be screened for problems before
+    parceling, combined into parcels for unidimensional constructs or into
+    homogeneous (facet-representative) or heterogeneous (domain-representative)
+    parcels for multidimensional constructs, and evaluated afterward. Sensitivity
+    analyses compare parcel types in the same structural model, compare parcels
+    with separate dimension-level latent variables, and show how much results
+    depend on which items were placed in which parcel. The workflow follows the
+    recommendations of Williams, Hanna, and Smith (2025)
+    <doi:10.1177/01492063251316479>. Models are estimated with 'lavaan'.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Depends:
+    R (>= 4.0.0)
+Imports:
+    graphics,
+    lavaan (>= 0.6-13),
+    stats
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0

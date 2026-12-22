@@ -1,0 +1,19 @@
+citHeader("Please cite the article that sets out the approach, and the package.")
+
+bibentry(
+  bibtype = "Article",
+  title = "Methods and Theory for Using Parcels in Management Research: An Overview and Guide for Improved Analysis",
+  author = c(person("Larry J.", "Williams"), person("Andrew A.", "Hanna"),
+             person("Troy A.", "Smith")),
+  journal = "Journal of Management",
+  year = "2025",
+  doi = "10.1177/01492063251316479"
+)
+
+bibentry(
+  bibtype = "Manual",
+  title = "itemparcels: Build, Check, and Compare Item Parcels for Structural Equation Models",
+  author = person("Andrew A.", "Hanna"),
+  year = "2026",
+  note = paste("R package version", meta$Version)
+)
